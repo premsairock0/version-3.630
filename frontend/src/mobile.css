@@ -1,0 +1,305 @@
+/* v3.63 mobile-only adaptation. Desktop styles, artwork, and gameplay are untouched.
+   The second query handles phones rotated into landscape, not desktop windows. */
+@media (max-width: 849px), (max-width: 1100px) and (max-height: 520px) and (pointer: coarse) {
+  html { -webkit-text-size-adjust:100%; }
+  body { overflow-x:clip; }
+  #root, main { min-width:0; max-width:100%; }
+  .app-shell { width:100%; padding:0 12px 20px; }
+  .app-shell input:not([type=checkbox]), .app-shell select { font-size:16px; min-width:0; max-width:100%; }
+  .app-shell button, .app-shell summary { touch-action:manipulation; }
+  .app-shell .panel { min-width:0; padding:16px; }
+  .app-shell .topbar { gap:8px; padding:12px 0; flex-wrap:wrap; }
+  .app-shell .brand { min-width:0; }
+  .app-shell .top-right { gap:6px; flex-shrink:0; }
+  .app-shell .top-right button { min-height:40px; padding:8px; font-size:12px; }
+  .connection { font-size:10px; }
+  .app-shell .room-bar { flex-wrap:wrap; gap:10px; padding:12px 0; }
+  .room-bar h2 { font-size:23px; }
+  .room-info { width:100%; min-width:0; gap:7px; }
+  .room-info>span:first-child { overflow-wrap:anywhere; }
+  .app-shell .room-info button { min-height:42px; }
+  .app-shell .error, .app-shell .notice { overflow-wrap:anywhere; font-size:13px; }
+  .app-shell .error button { min-width:44px; min-height:44px; }
+  .app-shell .toast { max-width:calc(100% - 24px); overflow-wrap:anywhere; }
+  .app-shell .member { min-width:0; flex-wrap:wrap; }
+  .app-shell .member>div:nth-child(2) { min-width:0; overflow-wrap:anywhere; }
+  .room-management .member>div:last-child:not(:nth-child(2)) { display:flex; flex-wrap:wrap; gap:4px; }
+  .room-management button, .host-actions button { min-height:44px; }
+  .room-management summary { padding:8px 0; }
+  .host-actions { flex-wrap:wrap; }
+  .app-shell footer { font-size:10px; white-space:normal; flex-wrap:wrap; padding-bottom:env(safe-area-inset-bottom,0px); }
+
+  /* Landing: keep the original five cutouts, title, transition, intro and ticker. */
+  body:has(.wp) { overflow-y:auto; }
+  .welcome-shell { width:100%; padding:0; min-height:100svh; }
+  .wp {
+    --ph:clamp(122px, min(42svh,31vw), 340px);
+    min-height:100svh; height:auto; overflow:hidden;
+    padding-top:env(safe-area-inset-top,0px);
+  }
+  .wp .wp-header { padding:16px 14px; gap:8px; }
+  .wp .wp-brand { gap:7px; }
+  .wp .wp-brand b { font-size:clamp(10px,2.65vw,13px); letter-spacing:.12em; }
+  .wp .wp-edition { font-size:clamp(8px,2.05vw,11px); letter-spacing:.12em; text-align:right; }
+  .wp .wp-hero { padding:clamp(30px,8svh,90px) 16px 0; }
+  .wp .wp-headline { font-size:clamp(34px,9.1vw,71px); column-gap:.23em; row-gap:.08em; line-height:1.04; }
+  .wp .wp-sub { font-size:clamp(13px,3.4vw,18px); }
+  .wp .wp-actions { width:100%; max-width:420px; gap:10px; margin-top:26px; }
+  .wp .wp-btn.wp-btn { min-width:0; flex:1; min-height:50px; padding:12px 9px; font-size:12px; gap:6px; }
+  .wp .wp-arrow { flex:none; width:14px; }
+  .wp .wp-players { flex:1 0 calc(var(--ph) + 20px); min-height:calc(var(--ph) + 20px); width:100%; padding-top:18px; }
+  .wp .wp-year { font-size:clamp(100px, 27vw, 280px); }
+  .wp .wp-bar { height:42px; padding-bottom:env(safe-area-inset-bottom,0px); flex-shrink:0; }
+  .wp .wp-item { font-size:10px; }
+  .wp .wp-side { display:none; }
+
+  /* Entry and lobby: controls first, franchise details below, no side clipping. */
+  .app-shell:has(.entry) .entry { display:grid; grid-template-columns:minmax(0,1fr); width:100%; max-width:560px; gap:22px; padding:14px 0 22px; }
+  .app-shell:has(.entry) .entry-glow { grid-row:1; min-width:0; max-width:100%; }
+  .app-shell:not(.immersive-arena) .entry-glow .entry-form { padding:24px clamp(15px,5vw,30px); }
+  .app-shell:has(.entry) .entry-form h2, .app-shell:has(.entry) .entry-teams h2 { font-size:28px; }
+  .entry-form .back { min-height:44px; margin-bottom:14px; }
+  .entry-form form label, .entry-form form .field { margin:17px 0; }
+  .entry-form .gs-trigger { min-height:48px; }
+  .gs-value { min-width:0; }
+  .gs-value em { font-size:12px; margin-left:5px; }
+  .gs-list { left:0; right:0; }
+  .gs-opt { min-height:48px; }
+  .entry-form .switch-form button { min-height:40px; }
+  .entry-teams .entry-team { display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:8px; padding:12px 0; }
+  .entry-team .team-mark { width:38px; height:38px; }
+  .entry-team b { font-size:12px; overflow-wrap:anywhere; }
+  .entry-team strong { font-size:13px; }
+  .app-shell .lobby { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .app-shell:not(.immersive-arena) .lobby .panel { padding:14px; }
+  .lobby .franchise-grid { gap:9px; margin:14px 0; }
+  .app-shell:not(.immersive-arena) .lobby .franchise { grid-template-columns:38px minmax(0,1fr) auto; grid-template-rows:auto auto; padding:10px 9px; gap:5px 7px; min-height:76px; width:100%; }
+  .lobby .franchise .team-mark { width:35px; height:39px; }
+  .lobby .franchise>b { font-size:13px; overflow-wrap:anywhere; line-height:1.2; }
+  .lobby .franchise>strong { font-size:13px; white-space:nowrap; }
+  .lobby .franchise>small { overflow-wrap:anywhere; min-width:0; }
+  .app-shell:not(.immersive-arena) .lobby .franchise .ready-indicator { font-size:9px; letter-spacing:0; padding:4px 6px; gap:3px; white-space:normal; text-align:right; }
+  .lobby .bid-buttons { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+  .lobby .bid-buttons button { min-height:46px; width:100%; white-space:normal; }
+
+  /* Live arena: scroll content; pinned dock stays in reach. Mobile uses same sprites/animations. */
+  .immersive-arena:has(.grand-arena) { padding:0 0 calc(12px + env(safe-area-inset-bottom,0px)); max-width:100%; overflow:visible; }
+  .grand-arena {
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+    height:auto; min-height:100dvh; width:100%; padding:60px 12px 12px;
+    overflow:visible; background:#120f17;
+  }
+  /* Status has its own row, so long accelerated labels never cover audio/options. */
+  .grand-arena .arena-status { position:relative; top:auto; left:auto; order:-2; width:100%; justify-content:center; flex-wrap:wrap; gap:5px; font-size:10px; }
+  .grand-arena .status-tag, .grand-arena .lot-count { padding:6px 8px; white-space:normal; }
+  .grand-arena .status-tag i { width:6px; height:6px; margin-right:4px; }
+  .immersive-arena:has(.grand-arena) .auction-tools { position:absolute; top:calc(8px + env(safe-area-inset-top,0px)); right:12px; margin:0; gap:8px; z-index:40; }
+  .immersive-arena:has(.grand-arena) .icon-control, .immersive-arena:has(.grand-arena) .utility-menu summary { width:44px; height:44px; }
+  .grand-arena .grand-stage { position:relative; left:auto; top:auto; bottom:auto; transform:none; width:min(100%,420px); height:126px; order:-1; flex:none; z-index:3; }
+  .grand-arena .grand-stage .stage-title { position:relative; left:auto; bottom:auto; transform:none; margin:0 auto 4px; padding:4px 18px; }
+  .grand-arena .stage-title span { font-size:21px; }
+  .grand-arena .grand-stage .auctioneer-sprite { height:76px; }
+  .grand-arena .grand-stage .auctioneer-call { bottom:-4px; font-size:10px; max-width:100%; white-space:normal; }
+  .grand-arena .grand-player { display:grid; grid-template-columns:1fr auto auto 1fr; align-items:center; justify-items:center; gap:6px 12px; position:relative; top:auto; bottom:auto; left:auto; transform:none; width:min(100%,570px); max-width:100%; order:1; z-index:5; }
+  .grand-arena .grand-player .grand-control-note { position:static; transform:none; grid-column:1/-1; width:100%; max-width:100%; margin:0; white-space:normal; font-size:11px; }
+  .grand-arena .grand-player .grand-control-note:empty { display:none; }
+  .grand-arena .grand-player .grand-timer { grid-column:3; grid-row:2; position:static; width:67px; margin:0; transform:none; }
+  .grand-arena .grand-player .grand-timer strong { font-size:28px; }
+  .grand-arena .grand-player .grand-timer small { font-size:8px; }
+  .grand-arena .grand-player .portrait-arch { grid-column:2; grid-row:2; width:82px; height:84px; margin:0; }
+  .grand-arena .grand-ribbon, .grand-arena .grand-ribbon.three { grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr)); min-height:0; border-radius:15px; }
+  .grand-arena .grand-ribbon .grand-name { grid-column:1/-1; grid-row:1; border:0; border-bottom:1px solid #ffffff29; padding:10px 7px; }
+  .grand-arena .grand-ribbon.two>div:first-child { grid-column:1/-1; }
+  .grand-arena .grand-ribbon>div { min-width:0; padding:8px 6px; }
+  .grand-arena .grand-ribbon .grand-name h1 { font-size:clamp(19px,5vw,25px); line-height:1.12; margin:0 0 4px; overflow-wrap:anywhere; }
+  .grand-arena .grand-ribbon .grand-name small { font-size:10px; }
+  .grand-arena .grand-ribbon strong { font-size:clamp(18px,5.2vw,25px); white-space:normal; }
+  .grand-arena .grand-ribbon small { font-size:10px; letter-spacing:.06em; }
+  .grand-arena .grand-ribbon .grand-current { border-left:1px solid #ffffff29; }
+  .grand-arena .grand-facts { display:flex; flex-direction:column; align-items:center; gap:4px; grid-column:1/-1; width:100%; border-radius:9px; padding:5px 4px; }
+  .grand-arena .grand-stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:100%; margin:0; }
+  .grand-arena .grand-stats span { display:flex; flex-direction:column; gap:2px; padding:4px 1px; min-width:0; font-size:10px; }
+  .grand-arena .grand-stats span b { font-size:12px; }
+  .grand-arena .grand-facts .player-style { margin:0; white-space:normal; overflow-wrap:anywhere; font-size:11px; }
+  .grand-arena .grand-player .result-stamp { top:42px; font-size:18px; padding:6px 10px; max-width:95%; white-space:normal; }
+  .grand-arena .arena-seats, .grand-arena .arena-seats[data-count] { position:relative; inset:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,570px); gap:12px 8px; order:2; }
+  .grand-arena .arena-seats[data-count] .arena-seat { position:relative; left:auto; top:auto; width:100%; height:clamp(105px,32vw,155px); transform:none; min-width:0; }
+  .grand-arena .arena-seat .seat-scene { min-height:0; width:100%; }
+  .grand-arena .arena-seat .table-art { width:min(100%,calc(var(--art-aspect,1.65)*100cqh)); }
+  .grand-arena .arena-seat .desk-name { font-size:clamp(12px,10cqw,21px); }
+  .grand-arena .arena-seat .seat-desk strong { font-size:clamp(10px,8.3cqw,16px); }
+  .grand-arena .arena-seats[data-count] .seat-count { position:static; transform:none; min-width:0; max-width:100%; margin-top:4px; padding:3px 5px; font-size:10px; white-space:normal; line-height:1.2; }
+  .grand-arena .arena-seat .table-art { -webkit-box-reflect:unset; }
+  .grand-arena .grand-feed { position:relative; top:auto; right:auto; order:3; display:block; width:min(100%,570px); max-width:100%; overflow:visible; white-space:normal; padding:10px 12px; }
+  .grand-arena .grand-feed h3 { margin:0 0 4px; }
+  .grand-arena .grand-feed>div { padding:6px 0; border-top:1px solid #ffffff20; font-size:12px; }
+  .grand-arena .grand-host { position:relative; bottom:auto; right:auto; order:4; align-self:center; width:min(100%,570px); }
+  .grand-arena .grand-host button { width:100%; min-height:44px; font-size:13px; }
+  .grand-arena .grand-controls { position:sticky; bottom:0; left:auto; right:auto; order:5; z-index:20; width:100%; max-width:570px; margin-top:auto; padding:8px 9px calc(8px + env(safe-area-inset-bottom,0px)); grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; border-radius:15px 15px 0 0; background:#201a2df5; box-shadow:0 -5px 18px #0009; }
+  .grand-arena .mobile-lot-status[hidden] { display:flex; grid-column:1/-1; align-items:center; gap:7px; min-width:0; font-size:11px; border-bottom:1px solid #ffffff20; padding-bottom:5px; color:#f4e8d8; }
+  .mobile-lot-status span { flex:1; min-width:0; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-weight:600; }
+  .mobile-lot-status b { white-space:nowrap; }
+  .mobile-lot-status strong { background:#3c3452; color:#fff; border-radius:6px; padding:3px 6px; min-width:33px; text-align:center; font-variant-numeric:tabular-nums; }
+  .mobile-lot-status strong[data-urgent=true] { background:#a22c3f; }
+  .grand-arena .purse-control { grid-column:1/-1; display:grid; grid-template-columns:28px minmax(0,1fr) auto auto; align-items:center; justify-content:stretch; gap:6px; padding:0 0 4px; }
+  .grand-arena .purse-control .team-mark { width:28px; height:28px; min-width:0; margin:0; }
+  .grand-arena .purse-control strong { font-size:13px; line-height:1.15; white-space:normal; }
+  .grand-arena .purse-control small { display:block; font-size:9px; white-space:normal; line-height:1.15; }
+  .grand-arena .purse-control .slot-counter { display:block; padding-left:6px; }
+  .grand-arena .slot-counter b { font-size:16px; }
+  .grand-arena .grand-controls button { min-height:44px; min-width:0; padding:8px 4px; font-size:13px; white-space:normal; line-height:1.1; border-radius:11px; }
+  .grand-arena .grand-controls .grand-bid { font-size:15px; }
+  .grand-arena .room3d { overflow:hidden; }
+  .grand-arena .r3-svg { height:min(100%,750px); }
+  .immersive-arena:has(.grand-arena) .room-management { margin:0 12px; }
+  .immersive-arena:has(.grand-arena)>.notice, .immersive-arena:has(.grand-arena)>.error { top:60px; }
+  .preview-toolbar { max-width:100%; width:100%; }
+  .preview-toolbar>div { flex-wrap:wrap; }
+  .preview-toolbar button { min-height:44px; }
+
+  /* Dialogs: independent viewport scroll, accessible close controls, bigger tap targets. */
+  .arena-modal-backdrop { position:fixed; inset:0; display:grid; place-items:center; padding:10px; z-index:100; overflow:auto; overscroll-behavior:contain; }
+  .arena-modal, .arena-modal.order-modal36, .arena-modal.preview-squad:has(.squad36) { width:min(100%,570px); max-width:100%; max-height:calc(100dvh - 24px); padding:15px; overflow:auto; overscroll-behavior:contain; }
+  .modal-heading { gap:8px; }
+  .modal-heading h2 { font-size:22px; }
+  .modal-heading button { min-width:44px; min-height:44px; }
+  .arena-modal input { font-size:16px; min-height:44px; }
+  .arena-modal .primary { min-height:48px; }
+  .custom-presets36>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .arena-modal .custom-presets36 button { min-height:44px; white-space:normal; }
+  .order36 { display:flex; flex-direction:column; margin-top:10px; min-width:0; }
+  .order-sets { display:flex; flex-wrap:nowrap; align-items:stretch; gap:6px; padding:8px; overflow-x:auto; max-height:none; border-right:0; border-bottom:1px solid #d6c8b0; }
+  .order-sets .eyebrow { display:none; }
+  .order-sets button { flex:0 0 112px; width:112px; min-height:48px; padding:7px; gap:6px; }
+  .order-players { padding:10px; }
+  .order-heading { gap:6px; }
+  .order-heading h3 { font-size:17px; }
+  .order-modal36 .order-rows { max-height:none; overflow:visible; }
+  .next-row362.upcoming-grid362 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .next-player362 { min-width:0; overflow-wrap:anywhere; }
+  .names-only362 .next-player362 { min-height:88px; padding:16px 7px 8px; }
+  .next-player362 b { font-size:13px; }
+
+  /* Set break and squad: readable compact sections with no nested scroll trap. */
+  .immersive-shell:not(.immersive-arena) { padding:12px 12px 24px; }
+  .immersive-shell .auction-tools { margin:0 0 10px auto; }
+  .immersive-shell .icon-control, .immersive-shell .utility-menu summary { width:44px; height:44px; }
+  .utility-panel { top:49px; width:min(240px,calc(100vw - 24px)); }
+  .utility-panel button, .utility-panel a { min-height:44px; display:flex; align-items:center; }
+  .break36.break362 { display:block; margin:0 auto 16px; width:min(100%,700px); min-height:0; }
+  .break362 .break36-info { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; padding:16px; border-right:0; border-bottom:1px solid #40394d; align-items:center; }
+  .break362 .break36-info>.eyebrow { grid-column:1; }
+  .break362 .break36-info h1 { grid-column:1; font-size:25px; }
+  .break362 .break-clock362 { grid-column:2; grid-row:1/4; width:92px; height:92px; }
+  .break362 .break-clock362 strong { font-size:34px; }
+  .break362 .break36-info p { grid-column:1; margin:0; font-size:12px; }
+  .break362 .break-next-label362, .break362 .break36-logos, .break362 .break36-info button { grid-column:1/-1; }
+  .break362 .break36-info button { min-height:44px; }
+  .break362 .break36-next { padding:14px; }
+  .break362 .break-header362 h2 { font-size:19px; }
+  .break362 .break-header362>span { font-size:11px; white-space:normal; text-align:right; }
+  .break362 .break-cards362 { max-height:none; overflow:visible; padding:0; }
+  .break362 .later362 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .break362 .middle362 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .break362 .next-portrait362 { max-width:100%; width:60px; }
+  .break362 .featured362 .next-portrait362 { width:86px; }
+  .break362 .featured362 .next-player362 b { font-size:15px; }
+  .squad36 { margin:0 auto 22px; width:100%; min-width:0; }
+  .squad36-top { flex-wrap:wrap; gap:8px; }
+  .squad36-top button { min-height:44px; }
+  .squad36-top .eyebrow { font-size:9px; margin-left:auto; }
+  .squad36-banner { padding:14px; gap:10px; flex-wrap:wrap; }
+  .squad36-banner .team-mark { flex:none; width:46px; height:46px; }
+  .squad36-banner>div:not(.squad36-metrics) { flex:1; min-width:0; }
+  .squad36-banner h1 { font-size:22px; overflow-wrap:anywhere; }
+  .squad36-metrics { display:grid; grid-template-columns:1.4fr 1fr 1fr; width:100%; gap:6px; margin:2px 0 0; }
+  .squad36-metrics>div { padding-left:7px; min-width:0; }
+  .squad36-metrics strong { font-size:17px; white-space:normal; }
+  .squad36-metrics small { font-size:10px; }
+  .squad36-tabs { display:grid; grid-template-columns:1fr 1.3fr; gap:7px; }
+  .squad36-tabs button { min-height:44px; font-size:12px; padding:7px; }
+  .squad36-caption { flex-wrap:wrap; gap:5px; }
+  .squad36-caption>span { font-size:12px; }
+  .squad-sheet362 { padding:11px; }
+  .squad-sheet-heading362 { flex-wrap:wrap; gap:4px; }
+  .squad-sheet-heading362 strong { font-size:14px; }
+  .squad-grid362 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; }
+  .squad-role362, .squad-role362.primary-role362 { grid-column:span 1; }
+  .squad-role362 h3 { font-size:12px; }
+  .squad-role362 li { flex-wrap:wrap; font-size:12px; padding:5px 4px; }
+  .squad-role362 li b { font-size:10px; }
+  .squad36 .xi36-layout { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .xi36-slot { gap:5px; }
+  .xi36-slot select { min-height:44px; font-size:16px; }
+  .xi36-slot button, .xi36-backup { min-height:44px; }
+  .xi36-summary { flex-wrap:wrap; gap:8px; }
+  .xi36-summary button { min-height:44px; }
+  .squad36-footnote { padding-right:0; }
+  .immersive-shell:has(.squad36):not(.immersive-arena) { padding-bottom:90px; }
+  .squad-tools362 { bottom:calc(10px + env(safe-area-inset-bottom,0px))!important; right:12px!important; }
+  .squad-tools362 .utility-panel { bottom:52px; top:auto; }
+
+  /* Other app states: history, final, accelerated auction, reconnect. */
+  .filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .filters input:first-child { grid-column:1/-1; }
+  .filters input, .filters select { width:100%; min-height:44px; }
+  .nomination-list label { gap:10px; min-height:50px; }
+  .nomination-list label>span:first-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .nomination-list label>span:last-child { flex:none; display:flex; align-items:center; gap:4px; }
+  .nomination-list input[type=checkbox] { width:22px; height:22px; }
+  .queue-row { gap:7px; }
+  .queue-row b { overflow-wrap:anywhere; }
+  .queue-row .team-mark { flex:none; }
+  .final h1 { font-size:29px; }
+  .final button { min-height:44px; }
+  .restore36 .panel { padding:22px 16px; }
+  .restore36 .panel h1 { font-size:24px; }
+  .restore36 .panel button { min-height:44px; }
+}
+@media (max-width: 380px) {
+  .app-shell { padding-left:9px; padding-right:9px; }
+  .wp { --ph:clamp(100px,31vw,145px); }
+  .wp .wp-headline { font-size:clamp(31px,8.9vw,36px); }
+  .wp .wp-btn.wp-btn { font-size:11px; padding:11px 5px; }
+  .grand-arena { padding-left:8px; padding-right:8px; }
+  .grand-arena .purse-control { grid-template-columns:24px minmax(0,1fr) auto auto; gap:3px; }
+  .grand-arena .purse-control strong { font-size:12px; }
+  .grand-arena .purse-control .slot-counter { padding-left:4px; }
+  .grand-arena .purse-control small { font-size:8px; }
+  .grand-arena .purse-control .team-mark { width:24px; height:24px; }
+  .squad-grid362 { grid-template-columns:1fr; }
+  .lobby .franchise>b { font-size:12px; }
+}
+@media (min-width: 650px) and (max-width: 849px) {
+  .grand-arena .arena-seats[data-count] { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:760px; }
+  .grand-arena .arena-seats[data-count] .arena-seat { height:126px; }
+  .grand-arena .grand-controls { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .grand-arena .grand-controls .purse-control { grid-column:1/-1; }
+  .squad-grid362 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .squad-role362 { grid-column:span 2; }
+  .squad-role362.primary-role362 { grid-column:span 3; }
+}
+@media (max-width: 1100px) and (max-height: 520px) and (pointer: coarse) {
+  .wp { --ph:clamp(120px,32vw,210px); }
+  .wp .wp-hero { padding-top:18px; }
+  .wp .wp-headline { font-size:clamp(32px,6vw,58px); }
+  .grand-arena .grand-controls { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:760px; }
+  .grand-arena .arena-seats[data-count] { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:760px; }
+  .grand-arena .arena-seats[data-count] .arena-seat { height:122px; }
+}
+@media (max-width:849px) and (hover:none) {
+  .app-shell button:hover:not(:disabled), .wp .wp-btn.wp-btn:hover:not(:disabled) { transform:none; }
+}
+
+@media (max-width: 480px) and (max-height: 720px) {
+  .grand-arena { gap:8px; padding-top:52px; }
+  .grand-arena .grand-stage { height:104px; }
+  .grand-arena .grand-stage .auctioneer-sprite { height:57px; }
+  .grand-arena .grand-player .portrait-arch { width:64px; height:65px; }
+  .grand-arena .grand-player .grand-timer { width:55px; }
+  .grand-arena .grand-player .grand-timer strong { font-size:23px; }
+  .grand-arena .grand-ribbon .grand-name { padding:6px; }
+  .grand-arena .grand-ribbon>div { padding:6px; }
+  .grand-arena .grand-facts { padding:3px; }
+  .grand-arena .grand-controls { gap:5px; padding:6px 7px calc(6px + env(safe-area-inset-bottom,0px)); }
+}

@@ -1,0 +1,174 @@
+/* Hall polish — title plaque, SVG icons, bottom-bar alignment. Layout/visual only; no logic touched. */
+
+/* ---- SVG icons (replace the old text glyphs / emoji) ---- */
+.ico{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.15em}
+.utility-menu summary .ico{width:20px;height:20px;vertical-align:middle}
+.modal-heading button .ico,.error button .ico{width:1.1em;height:1.1em;vertical-align:middle}
+.xi36-handle .ico,.xi36-backup .ico{width:15px;height:15px}
+/* "Create game" arrow was a CSS text glyph; now an SVG mask */
+.app-shell:has(.entry) .entry-form .primary::after{
+  content:""!important;width:1.1em;height:1.1em;vertical-align:-.2em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---- "Mock Auction" title: a gold-framed nameplate so it never blends into the wall ---- */
+.grand-arena .stage-title{display:inline-flex;flex-direction:column;align-items:center;gap:1px;margin:0 auto 6px;padding:4px 26px 5px;
+  position:relative;z-index:2;border-radius:10px;
+  background:linear-gradient(180deg,#1a1420 0%,#120F17 100%);
+  border:1px solid #d2bc99;box-shadow:0 0 0 3px #120F17,0 0 0 4px #d2bc9966,0 8px 22px #000a,inset 0 1px 0 #ffffff1a;
+  text-shadow:none;line-height:1}
+.grand-arena .stage-title small{font:700 9px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.24em;color:#aaa3d1}
+.grand-arena .stage-title span{font:700 clamp(18px,1.9vw,30px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:.02em;
+  background:linear-gradient(180deg,#f3eff8 0%,#d9d2e6 40%,#d2bc99 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grand-arena .auctioneer-sprite{height:calc(100% - 56px)}
+@media(max-width:849px){.grand-arena .stage-title{padding:3px 16px 4px}.grand-arena .stage-title span{font-size:20px}.grand-arena .auctioneer-sprite{height:96px}}
+
+/* ---- alignment ---- */
+/* detail chips under every table: same width, centred, team-coloured edge */
+.seat-count{min-width:11.5em;text-align:center;border-color:color-mix(in srgb,var(--team,#d2bc99) 60%,#d2bc99)}
+@media(min-width:850px){
+  /* bottom bar: info block + four equal buttons on one even grid (no empty gap) */
+  .grand-controls{grid-template-columns:minmax(max-content,1.25fr) repeat(4,minmax(0,1fr));gap:10px}
+  .purse-control{justify-content:space-between;gap:16px;padding-right:8px}
+  .purse-control .slot-counter{text-align:center}
+}
+
+/* ---- v3.64 layout: player block docked on the bottom bar, timer up in the centre of the hall ---- */
+@media(min-width:850px){
+  /* compact player "tab" that sits on top of the bottom bar */
+  .grand-player{top:auto;bottom:82px;width:min(46%,690px);z-index:9;--pw:clamp(62px,5.6vw,92px);--ph:clamp(68px,6vw,98px);--tm:clamp(48px,3.9vw,62px)}
+  .grand-player .portrait-arch{width:var(--pw);height:var(--ph);margin:0 auto -4px}
+  .grand-ribbon,.grand-ribbon.three{min-height:0;border-radius:16px 16px 0 0;border-bottom:0;box-shadow:0 -6px 18px #0007}
+  .grand-ribbon>div{padding:6px 4px}
+  .grand-ribbon strong{font-size:clamp(15px,1.55vw,24px)}
+  .grand-ribbon small{font-size:clamp(8px,.75vw,11px)}
+  .grand-ribbon .grand-name h1{font-size:clamp(14px,1.5vw,23px);margin-bottom:2px}
+  .grand-ribbon .grand-name small{font-size:clamp(8px,.7vw,10px)}
+  /* stats + playing style: one cream strip joining the ribbon to the bar */
+  .grand-facts{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;padding:4px 10px 5px;
+    background:#fff2dc;border:2px solid #b9955d;border-top:1px solid #d9c3a0;border-bottom:0;position:relative;z-index:2}
+  .grand-facts .grand-stats{margin:0;box-shadow:none;border-radius:6px;font-size:9px}
+  .grand-facts .grand-stats span{padding:2px 7px}
+  .grand-facts .grand-stats span b{font-size:11px}
+  .grand-facts .player-style,.grand-arena .grand-facts .player-style{margin:0;font-size:10px;color:#564733;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .grand-player .result-stamp{top:30%}
+  /* bar status note ("Your franchise is leading", errors) now floats just above the player photo */
+  .grand-player .grand-control-note{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);margin:0;max-width:100%}
+  /* timer: sits ABOVE the player photo, centred on the tab */
+  .grand-player .grand-timer{position:relative;z-index:3;top:auto;bottom:auto;left:auto;transform:none;margin:0 auto 6px;width:var(--tm);padding:3px;flex:none}
+  .grand-player .grand-timer strong{font-size:clamp(18px,1.7vw,26px)}
+  .grand-player .grand-timer small{font-size:6.5px;letter-spacing:.04em}
+}
+/* the bar's height changes at these breakpoints (arena34.css); keep the tab sitting exactly on it */
+@media(min-width:850px) and (max-width:1100px){.grand-player{bottom:75px}}
+@media(min-width:850px) and (max-height:740px){.grand-player{bottom:65px;--pw:58px;--ph:62px;--tm:44px}}
+@media(min-width:850px) and (max-width:1100px) and (max-height:740px){.grand-player{bottom:56px}}
+@media(max-width:849px){.grand-facts{display:flex;flex-direction:column;align-items:center}.grand-player .grand-timer{position:static;margin:0 auto 6px}.grand-player .grand-control-note{position:static;transform:none;margin:0 0 6px}}
+
+/* ---- v3.66 eye-level hall ----
+   Spectator stands at the back of the hall. Room3D draws floor/walls/ceiling from one vanishing point
+   (HALL in arenaLayout.js); here the auctioneer and tables are placed on that same floor: feet on the
+   floor point, scaled by distance, nearer rows drawn in front. Desktop only; phones keep their stacked layout. */
+@media(min-width:850px){
+  .grand-arena{background:#000}
+  .grand-arena .room3d{perspective:none}
+  /* auctioneer: standing on the far wall, small because it is far away */
+  .grand-arena .grand-stage{top:auto;bottom:48.4%;width:16%;height:21%;z-index:1}
+  .grand-arena .grand-stage .stage-title{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);margin:0;white-space:nowrap}
+  .grand-arena .grand-stage .auctioneer-sprite{height:100%}
+  .grand-arena .grand-stage .auctioneer-call{bottom:-24px;font-size:10px}
+  /* tables: feet on the floor point, shrink with distance */
+  .grand-arena .arena-seats .arena-seat{left:var(--x);top:var(--y);transform:translate(-50%,-100%) scale(var(--s,1));transform-origin:50% 100%}
+  .grand-arena .arena-seats[data-count] .arena-seat{width:19%;height:23%}
+  .grand-arena .arena-seats[data-count="5"] .arena-seat,.grand-arena .arena-seats[data-count="6"] .arena-seat,.grand-arena .arena-seats[data-count="7"] .arena-seat,.grand-arena .arena-seats[data-count="8"] .arena-seat{width:17%;height:21%}
+  .grand-arena .arena-seats[data-count="9"] .arena-seat,.grand-arena .arena-seats[data-count="10"] .arena-seat{width:14%;height:17%}
+  /* keep text readable after distance scaling */
+  .grand-arena .arena-seat .seat-count{font-size:calc(clamp(9px,.8vw,12px) / var(--s,1));padding:calc(2px / var(--s,1)) calc(7px / var(--s,1));margin-top:calc(3px / var(--s,1))}
+  .grand-arena .arena-seat .desk-name{font-size:max(clamp(12px,10cqw,30px),calc(12px / var(--s,1)))}
+  .grand-arena .arena-seat .seat-desk strong{font-size:max(clamp(10px,8.3cqw,23px),calc(10.5px / var(--s,1)))}
+}@media(min-width:850px){.grand-arena .grand-player{width:min(38%,600px)}}
+@media(min-width:850px){.grand-arena .arena-seats[data-count="9"] .seat-count,.grand-arena .arena-seats[data-count="10"] .seat-count{min-width:0;font-size:calc(9px / var(--s,1));white-space:nowrap}}
+
+/* ---- v3.67 premium glass + grounded tables ---------------------------------------------------
+   Visual only. Translucent frosted panels over the hall, light text, soft gold/white hairlines,
+   and tables that stand ON the floor (contact shadow + polished-floor reflection). */
+.grand-arena{
+  --g-bg:linear-gradient(180deg,#ffffff1f,#ffffff08 38%,#ffffff05),rgba(20,14,32,.5);
+  --g-line:#ffffff2b;--g-gold:#d2bc9980;--g-ink:#f6f2fb;--g-mute:#f6f2fb9e;
+  --g-blur:blur(18px) saturate(1.5);
+  --g-shadow:0 12px 34px #0009,inset 0 1px 0 #ffffff33,inset 0 -1px 0 #ffffff0d}
+
+/* floating chips / panels */
+.grand-arena .status-tag,.grand-arena .lot-count,.grand-arena .grand-feed,.grand-arena .auctioneer-call,
+.grand-arena .grand-host button,.grand-arena .grand-control-note,.grand-arena .arena-seat .seat-count{
+  background:var(--g-bg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line);color:var(--g-ink);box-shadow:var(--g-shadow)}
+.grand-arena .grand-feed{border-radius:14px;color:var(--g-ink)}
+.grand-arena .grand-feed h3{color:var(--g-ink);letter-spacing:.06em;font-size:11px;text-transform:uppercase;opacity:.9}
+.grand-arena .grand-feed>div{border-top-color:#ffffff1f}
+.grand-arena .grand-feed p{color:var(--g-mute)}
+.grand-arena .grand-stage .stage-title{background:var(--g-bg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-gold);box-shadow:var(--g-shadow),0 0 0 4px #0000002e}
+.grand-arena .grand-stage .stage-title small{color:#d2bc99}
+
+/* player card: frosted ribbon + facts strip */
+.grand-arena .grand-ribbon{background:var(--g-bg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line);box-shadow:var(--g-shadow);color:var(--g-ink)}
+.grand-arena .grand-ribbon small{color:var(--g-mute);letter-spacing:.1em}
+.grand-arena .grand-ribbon strong{color:#fff}
+.grand-arena .grand-ribbon .grand-name{background:linear-gradient(180deg,#8b5cf633,#8b5cf60d);border-left:1px solid var(--g-line);border-right:1px solid var(--g-line);color:#fff}
+.grand-arena .grand-ribbon .grand-name small{color:#d2bc99}
+.grand-arena .grand-ribbon .grand-current.sold{background:linear-gradient(180deg,#22c55e55,#22c55e1f);color:#fff}
+.grand-arena .grand-ribbon .grand-current.unsold{background:linear-gradient(180deg,#ef444455,#ef44441f);color:#fff}
+.grand-arena .grand-facts{background:rgba(20,14,32,.58);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line);border-top:1px solid #ffffff14;border-bottom:0;color:var(--g-ink)}
+.grand-arena .grand-stats{background:#ffffff0f;border:1px solid #ffffff1f;box-shadow:none}
+.grand-arena .grand-stats span{color:var(--g-mute)}
+.grand-arena .grand-stats span+span{border-left-color:#ffffff1f}
+.grand-arena .grand-stats span b{color:#fff}
+.grand-arena .grand-facts .player-style,.grand-arena .grand-player .player-style{color:#d2bc99}
+.grand-arena .grand-player .portrait-arch{background:#ffffff14;border:1px solid var(--g-gold);box-shadow:0 8px 24px #0008}
+.grand-arena .grand-timer{border:1px solid var(--g-gold);box-shadow:0 6px 20px #000a,0 0 18px #8b5cf655}
+.grand-arena .grand-timer>div{background:rgba(16,11,26,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
+.grand-arena .grand-timer small{color:var(--g-mute)}
+
+/* bottom control bar */
+.grand-arena .grand-controls{background:var(--g-bg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line);box-shadow:var(--g-shadow);color:var(--g-ink)}
+.grand-arena .purse-control strong,.grand-arena .slot-counter b{color:#fff}
+.grand-arena .purse-control small,.grand-arena .slot-counter small{color:var(--g-mute)}
+.grand-arena .slot-counter{border-left-color:#ffffff24}
+.grand-arena .purse-control .team-mark{background:#ffffff1f;border:1px solid #ffffff26;border-radius:12px;padding:4px}
+.grand-arena .grand-controls button{border-radius:16px;letter-spacing:.01em;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.grand-arena .grand-controls .grand-bid{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bid-color,#8b5cf6) 78%,#fff),var(--bid-color,#8b5cf6) 55%,color-mix(in srgb,var(--bid-color,#8b5cf6) 82%,#000));
+  color:var(--bid-ink,#fff);border:1px solid #ffffff55;box-shadow:inset 0 1px 0 #ffffff66,0 8px 22px color-mix(in srgb,var(--bid-color,#8b5cf6) 45%,transparent)}
+.grand-arena .grand-controls .grand-bid:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07);background:linear-gradient(180deg,color-mix(in srgb,var(--bid-color,#8b5cf6) 78%,#fff),var(--bid-color,#8b5cf6) 55%,color-mix(in srgb,var(--bid-color,#8b5cf6) 82%,#000))}
+.grand-arena .grand-controls .grand-bid:disabled{opacity:.45;box-shadow:inset 0 1px 0 #ffffff33}
+.grand-arena .grand-controls .grand-secondary{background:#ffffff12;color:var(--g-ink);border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff1f}
+.grand-arena .grand-controls .grand-secondary:hover:not(:disabled){background:#ffffff26;border-color:#d2bc9999;transform:translateY(-1px)}
+.grand-arena .grand-controls .grand-secondary:disabled{opacity:.4}
+
+/* tables stand on the floor */
+@media(min-width:850px){
+  /* the squad chip hangs below the table instead of lifting it off the floor */
+  .grand-arena .arena-seat .seat-count{position:absolute;left:50%;top:100%;bottom:auto;margin:0;transform:translateX(-50%);
+    margin-top:calc(9px / var(--s,1));border-radius:20px}
+  /* contact shadow right under the base, tinted by the team light */
+  .grand-arena .arena-seat:before{bottom:-3%;width:104%;height:10%;filter:blur(6px);opacity:1;
+    background:radial-gradient(ellipse at center,#000f 0%,#000c 38%,color-mix(in srgb,var(--team,#000) 30%,transparent) 62%,transparent 76%)}
+  .grand-arena .arena-seat.raised:before{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--team,#fff) 85%,transparent) 0%,color-mix(in srgb,var(--team,#fff) 32%,transparent) 50%,transparent 76%)}
+  /* polished floor: faint mirrored reflection */
+  .grand-arena .arena-seat .table-art{-webkit-box-reflect:below -2px linear-gradient(transparent 80%,#ffffff26)}
+}
+
+/* ---- v3.68 settle the auctioneer + front-row spacing ----
+   The sprite used to be centred vertically in its box, so the bench hovered above the floor.
+   Now it is pinned to the bottom of the box and the box sits on the wall/floor seam (HALL: 51.4%). */
+@media(min-width:850px){
+  .grand-arena .grand-stage{bottom:47.9%}
+  .grand-arena .grand-stage .auctioneer-sprite{align-items:flex-end}
+  .grand-arena .grand-stage .auctioneer-sprite img{object-position:50% 100%}
+  .grand-arena .grand-stage .auctioneer-sprite .gavel-strike-frame{top:auto;bottom:0;margin:0 auto}
+  .grand-arena .grand-stage .auctioneer-call{bottom:-30px}
+}
