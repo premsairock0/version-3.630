@@ -26,6 +26,15 @@ function enqueue(fn){
  });
  queue=job.catch(()=>{});return job;
 }
+// The deployed Vercel frontend also polls the HTTP API, not just Socket.IO.
+app.use('/api',(req,res,next)=>{
+ const origin=process.env.CLIENT_ORIGIN;
+ if(origin){
+  res.vary('Origin');
+  if(req.get('Origin')===origin)res.set('Access-Control-Allow-Origin',origin);
+ }
+ next();
+});
 app.get('/api/health',(_,res)=>res.status(failed?503:200).json({ok:!failed,activeRooms:[...engine.rooms.values()].filter(r=>r.phase!=='finished').length,maxRooms:2,players:players.length,storage:store.mode}));
 app.get('/api/players',(_,res)=>res.json(players.map(({date_of_birth,...p})=>p)));
 const dist=fileURLToPath(new URL('../frontend/dist',import.meta.url));
